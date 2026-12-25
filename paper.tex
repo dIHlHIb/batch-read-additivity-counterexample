@@ -1,0 +1,285 @@
+% Compile with XeLaTeX, Tectonic, or pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\XeTeXversion
+  \renewcommand{\rmdefault}{lmr}% Latin Modern Roman, OpenType
+  \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+  \newcommand{\ink}[1]{\special{color push rgb 0.045 0.29 0.37}#1\special{color pop}}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{xcolor}
+  \definecolor{pirink}{rgb}{0.045,0.29,0.37}
+  \newcommand{\ink}[1]{{\color{pirink}#1}}
+\fi
+\usepackage{amsmath}
+\usepackage[pdfauthor={dIHlHIb},pdftitle={All-symbol PIR length need not be subadditive in the demand}]{hyperref}
+\setlength{\textwidth}{6.12in}
+\setlength{\oddsidemargin}{0.19in}
+\setlength{\textheight}{8.88in}
+\setlength{\topmargin}{-0.43in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{20pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{myheadings}
+\markboth{}{}
+\makeatletter
+\def\@oddhead{\small\ink{All-symbol PIR codes\hfill dIHlHIb}}
+\def\@oddfoot{\small\ink{Subadditivity in the demand\hfill\thepage}}
+\def\ps@firstpage{\def\@oddhead{}\def\@oddfoot{\small\ink{All-symbol PIR codes\hfill\thepage}}}
+\makeatother
+\newcommand{\heading}[1]{\par\addvspace{8pt}{\large\ink{#1}}\par\nobreak}
+\newcommand{\lead}[1]{\ink{#1.}\enspace}
+\newcommand{\ruleline}{\par\nointerlineskip\ink{\hrule height .55pt}\vskip4pt}
+\newcommand{\asp}{\operatorname{ASP}}
+\newcommand{\sumxy}{\sum_{\{x,y\}}}
+\newcommand{\entry}[3]{#1&#2&#3}
+\begin{document}
+\thispagestyle{firstpage}
+\linespread{1.065}\selectfont
+{\fontsize{22}{25}\selectfont\ink{All-symbol PIR length need not be\\[2pt] subadditive in the demand}\par}
+\vspace{3pt}
+{dIHlHIb \hfill 25 December 2026\par}
+\vspace{4pt}\ruleline
+
+\lead{The question} Boruchovsky, Gruica, Niemann and Yaakobi [1, Conjecture~1,
+p.~7] ask whether the minimum length of an all-symbol private information retrieval (PIR) code satisfies
+\[
+  \asp(k,a+b,q)\ \le\ \asp(k,a,q)+\asp(k,b,q).
+\]
+Their Lemma~11 gives the corresponding bound for repetitions of one
+matrix. We disprove the displayed inequality over the binary field. The
+obstruction is that a code for the combined demand can be forced to
+store every nonzero vector, even though a code for one summand can
+restrict the set of targets.
+
+\lead{Model} In [1, Definitions 1 and 2(v), Notation 4], $\asp(k,t,q)$
+minimizes the number of columns of a rank-$k$ matrix over the field of
+order $q$. For each stored column $v$, there must be $t$ pairwise disjoint
+sets of positions such that $v$ belongs to the span of
+the columns in each set. The sets can depend on $v$. A copy of
+$v$ alone suffices for one recovery. Equal columns at different positions
+are separate resources.
+
+\heading{1\quad The counterexample}
+Write $A(t)=\asp(14,t,2)$. For every integer $\lambda\ge1148$ we prove
+\[
+\begin{aligned}
+  A(8192\lambda)+A(1929)&\le 16383\lambda+5004,\\
+  A(8192\lambda+1929)&\ge 16383\lambda+5006.
+\end{aligned}
+\]
+For $\lambda\ge1161$ the second lower bound improves to $16383\lambda+5019$.
+Taking $\lambda=1148$ gives
+\[
+\begin{array}{rl@{\qquad}l}
+ A(9{,}404{,}416)&= 18{,}807{,}684 &\mbox{simplex layers}\\
+ A(1{,}929)&\le 5{,}004 &\mbox{punctured six-sets}\\ \hline
+ A(9{,}406{,}345)&\ge 18{,}812{,}690 &\mbox{counting pairs}.
+\end{array}
+\]
+The two separate optima sum to at most $18{,}812{,}688$. We exclude
+every joint code of length at most $18{,}812{,}689$. It would be
+insufficient to show that the two separate matrices fail when joined,
+since another matrix of the same length might work.
+
+\heading{Related bounds}
+The proof of [1, Proposition~13] counts singleton recoveries. Zhang,
+Etzion and Yaakobi [2, Eq.~(5)] count recovery sizes across functional
+requests. In the functional model every nonzero vector is a target from
+the outset. For subadditivity see Nassar and Yaakobi [4, Theorem~3(b)]
+and [3, Proposition~2.6]. See [3, Proposition~3.8] for simplex increments.
+Here we first force all targets to
+occur and then count pairs by the values of their columns.
+
+\newpage
+
+\heading{2\quad A length obstruction for binary codes}
+Let $k\ge2$, $N=2^k$ and $L=N-1$. Suppose a binary all-symbol PIR
+matrix of rank $k$ and length at most $n$ serves demand $t$. Delete zero
+columns, which contribute nothing to spans. Pad to length $n$ by
+duplicating a remaining column. This introduces no new target value,
+and rank is unchanged. All copies of a column can use the same recovery sets, since only one value is requested at a time. Write $m_x$ for the number of copies of each
+nonzero vector $x$, allowing zero counts.
+
+\lead{Forcing all targets} For each nonzero linear form $f$, some column
+has value one under $f$ by rank. Each of its $t$ disjoint recoveries must
+use at least one position with value one. Hence the number $w(f)$ of such
+positions is at least $t$. Summing over forms gives $nN/2\ge Lt$ because
+each nonzero vector evaluates to one on exactly $N/2$ forms.
+
+Fix any nonzero $v$, including a possible missing column. Average $w(f)$
+over the $N/2$ forms with $f(v)=1$. Each copy of $v$ contributes one.
+Every other column $x$ contributes one half on average, since $x,v$
+extend to a basis. Thus
+\[
+  t\le m_v+\tfrac12(n-m_v),\qquad m_v\ge 2t-n.
+\]
+In particular, if $2t>n$, every nonzero vector occurs and must be served.
+
+\lead{Counting pairs} Assume $2t>n$. For each target $v$, shrink its $t$
+recoveries to inclusion-minimal sets. Every coefficient in a representation on a minimal set must be nonzero. Over the binary field the columns in that set therefore sum to $v$. Let $s_v$ count singletons and $p_v$ count pairs.
+The remaining sets have size at least three, so
+$n\ge s_v+2p_v+3(t-s_v-p_v)=3t-2s_v-p_v$. As $s_v\le m_v$, summing gives
+\[
+ L(3t-n)-2n\ \le\ \sum_v p_v\ \le\ \sumxy \min(m_x,m_y). \tag{1}
+\]
+The last sum runs over unordered pairs of distinct nonzero vectors.
+A minimal pair of types $x,y$ can serve only $x+y$. For that one
+target, each use consumes a distinct copy of each type. This proves
+the upper bound even though positions can be reused for other targets.
+
+\lead{Balancing the multiplicities} Write $n=\lambda L+u$ with $0\le u<L$.
+Twice the last sum in (1) equals $(L-1)n-D$, where
+$D=\sumxy |m_x-m_y|$. Let $h$ counts exceed $\lambda$, with sum $S$.
+Then $S\ge h(\lambda+1)$ and $S\ge n-(L-h)\lambda$. The cross differences between the two groups sum to $(L-h)S-h(n-S)$. Hence
+\[
+ D\ \ge\ LS-hn\ \ge\ \max\{h(L-u),u(L-h)\}\ \ge\ u(L-u).
+\]
+The last step uses the first term for $h\ge u$ and the second otherwise.
+Equality holds for $u$ counts of $\lambda+1$ and $L-u$ counts of $\lambda$.
+Thus the upper bound in (1) is at most $\lambda\binom L2+\binom u2$.
+
+\lead{Consequence} Put $t=\lambda N/2+b$. The left side of (1) is
+$\lambda\binom L2+L(3b-u)-2u$. Cancellation gives the necessary condition
+\[
+  \ink{2t>n\quad\Longrightarrow\quad L(3b-u)\ \le\ u(u+3)/2.} \tag{2}
+\]
+\newpage
+
+\heading{3\quad Two constructions and the separation}
+\lead{The first demand} A binary simplex layer [1, Section 4.3] contains
+each nonzero vector once. It contains a basis. To serve $v$, read its
+singleton and pair the other columns by the fixed-point-free involution
+$x\mapsto x+v$. These give $N/2$ recoveries in all. Using $\lambda$
+layers and the bound $nN/2\ge Lt$ from Section~2 gives
+$A(8192\lambda)=16383\lambda$.
+
+\lead{The second demand} Identify supports with binary vectors on
+coordinates $0,\ldots,14$. In the even-weight subspace the last bit is
+determined by the others. Dropping it gives a linear isomorphism to
+dimension 14. Take all $\binom{15}{6}=5005$ six-sets as columns. They
+span the subspace. For any $i\ne j$, adjoining $i$ or $j$ to the same
+five-set avoiding both gives two columns summing to $\{i,j\}$. The
+fourteen pairs $\{i,14\}$ with $i<14$ form a basis.
+
+It suffices to serve $v=\{0,1,2,3,4,5\}$, since a coordinate permutation
+takes it to any other six-set and preserves sums and disjointness.
+Addition of supports is symmetric difference. Take the singleton $v$. A six-set $x$ has $x+v$ of weight six exactly
+when $|x\cap v|=3$. There are $\binom63\binom93=1680$ such columns.
+Translation by $v$ pairs them into 840 recoveries.
+
+\lead{Finite certificate} Of the remaining 3324 columns, the table on
+page~4 packs 3264 into 1088 disjoint triples, each summing to $v$.
+This is the only computer-assisted existence step. It gives
+$1+840+1088=1929$ recoveries and leaves 60 columns.
+
+\lead{One more recovery} Each coordinate occurs $\binom{14}{5}=2002$
+times, so all 5005 columns sum to zero. The 1929 groups together sum to
+$v$ by odd parity. The 60 unused columns therefore also sum to $v$.
+This gives 1930 disjoint recoveries for every target. Now delete one
+column. Its alternative recoveries preserve the span, and each remaining
+target loses at most one recovery. Hence $A(1929)\le5004$.
+
+\heading{4\quad Applying the bound}
+Take $L=16383$, $b=1929$, $n=16383\lambda+u$ and $t=8192\lambda+b$.
+Then $2t-n=\lambda+3858-u$. In each row the indicated range makes
+this positive, yet the left side of (2) exceeds the right side.
+\[
+\begin{array}{rcrrr}
+ u & \mbox{range} & L(3b-u) & u(u+3)/2 & \mbox{excess}\\ \hline
+ 5005 & \lambda\ge1148 &12{,}811{,}506&12{,}532{,}520&278{,}986\\
+ 5018 & \lambda\ge1161 &12{,}598{,}527&12{,}597{,}689&838
+\end{array}
+\]
+Thus $A(t)\ge n+1$ in each row. Subtracting the separate upper bound
+$16383\lambda+5004$ gives gaps of at least two and fifteen, respectively. In particular, the first row still forces every nonzero target at $\lambda=1148$, when $2t-n$ is just one.
+
+\heading{Limits}
+The result addresses the first inequality of [1, Conjecture~1] only.
+Mixed requests in the all-symbol batch model remain outside the proof.
+We claim neither the least counterexample parameters nor exact values
+for $A(1929)$ or the combined optimum.
+\newpage
+
+\linespread{1}\selectfont
+\setlength{\parskip}{5pt}
+\heading{Certificate for the six-sets}
+Encode coordinate $i$ by bit $2^i$, so the target is 63. Each entry
+$(r,x,y)$ specifies $z=63\mathbin{\oplus}x\mathbin{\oplus}y$, with
+$\oplus$ denoting bitwise XOR. Apply
+$\pi=(0\,1\,2\,3\,4\,5)(6\,7\,8\,9\,10\,11\,12\,13\,14)$ to the bit positions.
+Use $(\pi^j x,\pi^j y,\pi^j z)$ for $0\le j<r$, restarting at zero for
+each entry. Read down each block. For instance, the first entry has
+$z=20160$ and supplies nine triples.
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.92}
+\centerline{\begin{tabular}{rrr@{\hskip 25pt}rrr@{\hskip 25pt}rrr}
+\ink{$r$}&\ink{$x$}&\ink{$y$}&\ink{$r$}&\ink{$x$}&\ink{$y$}&\ink{$r$}&\ink{$x$}&\ink{$y$}\\
+\hline\noalign{\vskip 2pt}
+\entry{9}{219}{20004}&\entry{18}{335}{19680}&\entry{18}{366}{24816}\\
+\entry{9}{237}{3858}&\entry{18}{95}{19746}&\entry{18}{3269}{9624}\\
+\entry{9}{246}{27145}&\entry{18}{1127}{22288}&\entry{18}{1477}{24984}\\
+\entry{1}{603}{9636}&\entry{18}{1117}{22880}&\entry{18}{2506}{7301}\\
+\entry{1}{19209}{14610}&\entry{1}{350}{25824}&\entry{18}{980}{17802}\\[2pt]
+\entry{3}{2349}{5714}&\entry{1}{700}{15489}&\entry{18}{3402}{9456}\\
+\entry{1}{12882}{4580}&\entry{16}{1337}{5058}&\entry{18}{1861}{19554}\\
+\entry{3}{4187}{25764}&\entry{18}{343}{7968}&\entry{18}{1492}{18657}\\
+\entry{9}{1133}{5010}&\entry{18}{111}{13073}&\entry{18}{2516}{11041}\\
+\entry{9}{621}{29714}&\entry{18}{215}{29768}&\entry{18}{970}{3504}\\[2pt]
+\entry{9}{347}{6820}&\entry{1}{1134}{1008}&\entry{18}{2883}{6796}\\
+\entry{9}{365}{13842}&\entry{17}{2205}{29088}&\entry{18}{3270}{6824}\\
+\entry{9}{1115}{21284}&\entry{18}{221}{22082}&\entry{18}{1733}{7280}\\
+\entry{9}{630}{17453}&\entry{18}{605}{30210}&\entry{18}{4803}{13460}\\
+\entry{9}{1481}{12644}&\entry{18}{238}{7568}&\entry{18}{1478}{11361}\\[2pt]
+\entry{2}{1874}{25380}&\entry{18}{622}{25936}&\entry{18}{972}{8487}\\
+\entry{3}{7433}{13394}&\entry{18}{615}{30800}&\entry{18}{1866}{22036}\\
+\entry{1}{26697}{3684}&\entry{18}{591}{21728}&\entry{18}{606}{3874}\\
+\entry{1}{17828}{10267}&\entry{18}{119}{17816}&\entry{18}{1484}{19523}\\
+\entry{2}{8676}{2889}&\entry{18}{1103}{22736}&\entry{18}{1738}{12884}\\[2pt]
+\entry{9}{1737}{7314}&\entry{18}{231}{29000}&\entry{18}{1111}{7472}\\
+\entry{9}{1764}{19986}&\entry{18}{207}{20064}&\entry{1}{11556}{7305}\\
+\entry{9}{1892}{11346}&\entry{18}{599}{14112}&\entry{1}{31296}{10825}\\
+\entry{9}{978}{18788}&\entry{18}{1482}{20720}&\entry{1}{23049}{374}\\
+\entry{9}{969}{5906}&\entry{18}{1876}{11048}&\entry{1}{8914}{5165}\\[2pt]
+\entry{9}{2898}{8905}&\entry{18}{2508}{9027}&\entry{1}{20352}{1307}\\
+\entry{9}{1490}{9033}&\entry{18}{2501}{7320}&\entry{1}{5449}{3282}\\
+\entry{9}{3300}{9609}&\entry{18}{359}{2992}&\entry{1}{14544}{18477}\\
+\entry{18}{222}{26976}&\entry{18}{1859}{25164}&\entry{1}{18881}{2614}\\
+\entry{18}{349}{6048}&\entry{18}{1748}{11402}&&&\\
+\end{tabular}}}
+
+\lead{Verification} Check that $\sum r=1088$. All 3264 masks must be distinct
+six-sets other than 63, each meeting the target in a number of points other
+than three. The XOR rule and $\pi(v)=v$ give the sums. The program
+\texttt{check.py} also verifies all targets after deletion.
+
+{\small
+\heading{References}
+\setlength{\parskip}{2pt}
+\hangindent=1.6em [1]\enspace A. Boruchovsky, A. Gruica, J. Niemann and E. Yaakobi.
+Serving Every Symbol: All-Symbol PIR and Batch Codes. arXiv:2601.04041v2, 2026.
+
+\hangindent=1.6em [2]\enspace Y. Zhang, T. Etzion and E. Yaakobi. Bounds on the Length of
+Functional PIR and Batch Codes. arXiv:1901.01605v2, 2019.
+
+\hangindent=1.6em [3]\enspace A. B. K{\i}l{\i}\c{c}, A. Ravagnani and F. Salizzoni.
+The Length of Functional Batch and PIR Codes. arXiv:2508.02586, 2025.
+
+\hangindent=1.6em [4]\enspace M. Nassar and E. Yaakobi.
+Array Codes for Functional PIR and Batch Codes. arXiv:2001.10770.
+\par}
+\vfill
+\ruleline
+{\small The proofs, programs and text were produced with heavy use of AI
+systems. One independent AI review re-derived the proofs. No human expert
+or journal has reviewed this work.\par}
+\end{document}
+

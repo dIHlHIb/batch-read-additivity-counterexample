@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this proof or certificate."
+title: "All-symbol PIR length need not be subadditive in the demand"
+type: software
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "All-symbol PIR length need not be subadditive in the demand"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
