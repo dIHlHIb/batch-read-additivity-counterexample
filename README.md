@@ -48,3 +48,9 @@ The second inequality of Conjecture 1 concerns all-symbol batch codes with mixed
 The proofs, programs and text were produced with heavy use of AI systems. One independent AI review re-derived the proofs. No human expert or journal has reviewed this work.
 
 See [CITATION.cff](CITATION.cff) for citation details and [LICENSE](LICENSE) for the MIT license on code and CC BY 4.0 on text and data.
+
+## Partial Lean proof
+
+Lean verifies the complete dimension-14 counterexample, including the punctured six-set code and both infinite families of gaps. It proves the lower bounds against every binary code in that dimension. The counting proof for general dimension and the separate analysis of the intermediate pair counts remain in the paper.
+
+Run `sh check.sh` here with Python 3 and Lean 4.19.0. Set `LEAN` if the executable is outside PATH. See [STATUS.md](STATUS.md) for the statement comparison, limits and [axiom reports](lean/AXIOMS.txt). Some proofs rely on native evaluation. The guide names every affected theorem.
